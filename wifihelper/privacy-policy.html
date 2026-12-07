@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>와이파이 헬퍼 개인정보처리방침</title>
+<style>
+  :root { --fg:#1b1b1b; --muted:#5f6368; --bg:#ffffff; --line:#e0e0e0; --accent:#1f5fe0; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e8eaed; --muted:#9aa0a6; --bg:#121212; --line:#333; --accent:#8ab0ff; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.7 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  h2 { font-size:1.15rem; margin:32px 0 8px; color:var(--accent); }
+  p, li { margin:6px 0; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  table { width:100%; border-collapse:collapse; margin:8px 0; font-size:.95rem; }
+  th, td { border:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+  th { background:color-mix(in srgb, var(--accent) 10%, transparent); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>와이파이 헬퍼 개인정보처리방침</h1>
+<p class="muted">시행일: 2026년 12월 7일</p>
+
+<p>와이파이 헬퍼(이하 "앱")는 지하철 와이파이처럼 불안정한 와이파이를 쓸 때, 와이파이가 먹통이 되면 잠깐 모바일 데이터로 넘겨 주고 와이파이가 살아나면 다시 돌려주는 앱입니다. 앱은 <strong>회원가입이 없고, 운영자가 관리하는 서버도 없습니다.</strong></p>
+
+<h2>1. VPN 기능과 인터넷 트래픽</h2>
+<ul>
+  <li>앱은 안드로이드의 VPN 기능(VpnService)을 사용합니다. 와이파이와 모바일 데이터 중 어느 쪽으로 보낼지를 <strong>스마트폰 내에서만</strong> 정하기 위해서입니다.</li>
+  <li>인터넷 트래픽은 외부 VPN 서버나 운영자 서버를 거치지 않고, 원래 가려던 곳으로 그대로 연결됩니다.</li>
+  <li>앱은 방문한 사이트, 주고받은 내용, 사용한 앱 목록을 <strong>저장하거나 전송하지 않습니다.</strong></li>
+  <li>트래픽을 광고 목적으로 바꾸거나 다른 곳으로 돌리지 않습니다.</li>
+</ul>
+
+<h2>2. 와이파이 상태 확인</h2>
+<p>와이파이가 실제로 되는지 확인하려고, 앱은 약 2초마다 Google의 연결 확인 주소(connectivitycheck.gstatic.com)에 아주 작은 요청을 와이파이로 보냅니다. 안드로이드가 기본으로 하는 확인과 같은 방식이며, 이 과정에서 Google은 일반적인 웹 요청처럼 접속 IP 주소를 알 수 있습니다. 응답에 담긴 현재 시각은 폰 시계를 바꿔 무료 체험을 늘리는 것을 막는 데에만 씁니다.</p>
+<p>또 영상을 보는 중 와이파이로 데이터가 갑자기 거의 들어오지 않거나, 데이터에서 와이파이로 돌아가기 전에는, 와이파이가 영상을 감당할 수 있는지 보려고 Google 다운로드 서버(dl.google.com)에 있는 공개 파일(안드로이드 개발 도구 목록)의 앞부분 64KB를 와이파이로 받아 봅니다. 받은 내용은 저장하지 않고 바로 버리며, 모바일 데이터는 쓰지 않습니다.</p>
+
+<h2>3. 스마트폰에만 저장되는 정보</h2>
+<table>
+  <tr><th>항목</th><th>용도</th></tr>
+  <tr><td>남은 이용 시간, 무료 체험 기간</td><td>광고 시청으로 충전한 시간 관리</td></tr>
+  <tr><td>와이파이·데이터 누적 사용량, 전환 횟수</td><td>화면에 통계 표시</td></tr>
+  <tr><td>전환 기록 (예: "데이터로 전환 — 와이파이 응답 멈춤")</td><td>문제 확인. 최대 약 4MB까지만 보관하고 오래된 기록부터 지움</td></tr>
+</table>
+<p>이 정보는 스마트폰 밖으로 나가지 않으며, 앱을 지우면 함께 삭제됩니다.</p>
+<p><strong>예외: 무료 체험·이용 시간 기록.</strong> 앱을 지웠다 다시 설치해 무료 체험을 반복하는 것을 막고, 다시 설치해도 충전해 둔 시간이 남도록, 다음 다섯 가지 <strong>숫자</strong>만 Google Play 서비스의 Block Store에 저장합니다: 무료 체험을 시작한 시각, 앱이 마지막으로 확인한 시각, 광고 없이 충전해 드린 마지막 시각, 남은 이용 시간, 남은 이용 시간을 기록한 시각. 이 정보는 앱을 지워도 기기에 남으며, Google 백업이 켜져 있으면 종단간 암호화되어 백업될 수 있습니다. 운영자에게는 전송되지 않으며 개인을 식별하는 정보는 담기지 않습니다.</p>
+
+<h2>4. 광고 (Google AdMob)</h2>
+<p>앱은 이용 시간을 충전하는 보상형 광고를 Google AdMob으로 보여줍니다. 광고를 보여주고 부정 사용을 막기 위해 Google이 광고 ID, 기기 정보, IP 주소 등을 수집할 수 있습니다. 자세한 내용은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google 파트너 사이트의 데이터 사용 방식</a>과 <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>을 확인해 주세요.</p>
+<p>광고 ID는 폰의 <strong>설정 → 보안 및 개인정보 보호 → 개인정보 보호 → 광고</strong>(기기마다 다를 수 있음)에서 재설정하거나 삭제할 수 있습니다.</p>
+
+<h2>5. 권한</h2>
+<table>
+  <tr><th>권한</th><th>이유</th></tr>
+  <tr><td>VPN</td><td>와이파이/데이터 중 어느 쪽으로 보낼지 정하기 위함 (1번)</td></tr>
+  <tr><td>알림</td><td>스마트 전환 동작 중 표시, 이용 시간 만료 안내, 짧은 시간에 모바일 데이터를 많이 썼을 때 안내</td></tr>
+  <tr><td>진동</td><td>스마트 전환이 켜질 때 살짝 진동으로 알려 줌</td></tr>
+  <tr><td>네트워크 상태 확인·변경</td><td>와이파이와 데이터 연결 상태 확인, 데이터 망 대기</td></tr>
+</table>
+<p>위치, 연락처, 저장소, 전화 권한은 요청하지 않습니다.</p>
+
+<h2>6. 아동</h2>
+<p>앱은 아동을 대상으로 만들지 않았으며, 누구의 개인정보도 직접 수집하지 않습니다.</p>
+
+<h2>7. 문의</h2>
+<p>개인정보 관련 문의: <a href="mailto:matthewforwork1213@gmail.com">matthewforwork1213@gmail.com</a></p>
+<p class="muted">이 방침이 바뀌면 이 페이지에 시행일과 함께 알립니다.</p>
+</main>
+</body>
+</html>
